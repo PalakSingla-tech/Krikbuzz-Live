@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: krikbuzz-live
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/krikbuzz}
+    username: ${DB_USER:your-username}
+    password: ${DB_PASSWORD:your-password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:your-jwt-key}
+    expiry-minutes: 1440
+  admin:
+    email: ${ADMIN_EMAIL:admin@krikbuzz.local}
+    password: ${ADMIN_PASSWORD:Admin@12345}
+    name: ${ADMIN_NAME:Krikbuzz Admin}
+  simulator:
+    enabled: ${SIMULATOR_ENABLED:true}
+  ai:
+    api-key: ${GEMINI_API_KEY:}
+    base-url: https://generativelanguage.googleapis.com
