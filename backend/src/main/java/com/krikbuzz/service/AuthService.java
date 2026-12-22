@@ -41,7 +41,7 @@ public class AuthService {
         if (userRepo.existsByEmail(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
         }
-        User user = userMapper.toDTO(req);
+        User user = userMapper.toEntity(req);
         user = userRepo.save(user);
         return new AuthResponse(mintToken(user), UserDto.from(user));
     }

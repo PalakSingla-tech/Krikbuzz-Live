@@ -10,8 +10,8 @@ import com.krikbuzz.entity.User;
 @RequiredArgsConstructor
 public class UserMapper {
     private final PasswordEncoder passwordEncoder;
-    public User toDTO(AuthDtos.SignupRequest req)
-    {
+
+    public User toEntity(AuthDtos.SignupRequest req) {
         return User.builder()
                 .email(req.email())
                 .passwordHash(passwordEncoder.encode(req.password()))
